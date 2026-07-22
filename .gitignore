@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+weights/
+ext_weights/
+output/
+*.egg-info/
+.venv/
