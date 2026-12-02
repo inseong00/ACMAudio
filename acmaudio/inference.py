@@ -26,6 +26,8 @@ torch.backends.cudnn.allow_tf32 = True
 
 log = logging.getLogger(__name__)
 
+_MIN_DURATION = 16 / 25.0  # one Synchformer segment (16 frames @ 25 fps)
+
 
 def _sync_now() -> float:
     """Synchronize CUDA before reading the clock (for accurate timings)."""
@@ -92,6 +94,13 @@ def generate(net: ACMAudio, feature_utils: FeaturesUtils, *,
         duration = feature_utils.measure_duration_by_frames(str(video_path),
                                                             max_duration=duration)
         log.info(f'Video {video_path} -> clamped duration={duration:.3f}s')
+    # The sync stream (real or null tokens) is built from 16-frame segments at 25 fps,
+    # so every mode needs at least one segment (0.64 s).
+    if duration < _MIN_DURATION:
+        src = 'usable video length' if video_path is not None else 'duration'
+        raise ValueError(
+            f'ACMAudio needs at least {_MIN_DURATION:.2f}s of audio to generate '
+            f'(got {src} {duration:.2f}s). Use a longer video or a larger --duration.')
 
     seq_cfg = SequenceConfig(duration=duration, sampling_rate=cfg.sampling_rate,
                              spectrogram_frame_rate=cfg.spectrogram_frame_rate)

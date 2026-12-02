@@ -2,15 +2,13 @@
 
 - External module weights (VAE, Synchformer) come from the MMAudio release
   and are verified by md5.
-- The main ACMAudio checkpoint comes from HuggingFace Hub; while the repo is
-  private a token is required (HF_TOKEN or `huggingface-cli login`), or pass
-  a local path via --weights.
+- The main ACMAudio checkpoint comes from HuggingFace Hub (or a local path
+  passed via --weights).
 - PE-AV (facebook/pe-av-large) and BigVGAN v2 (nvidia/bigvgan_v2_44khz_128band_512x)
   are downloaded automatically by their own loaders on first use.
 """
 import hashlib
 import logging
-import os
 from pathlib import Path
 
 import requests
@@ -85,13 +83,12 @@ def get_main_checkpoint(local_path: Path | None = None) -> Path:
     try:
         path = hf_hub_download(repo_id=MAIN_CKPT_HF_REPO,
                                filename=MAIN_CKPT_FILENAME,
-                               local_dir=WEIGHTS_DIR,
-                               token=os.environ.get('HF_TOKEN'))
+                               local_dir=WEIGHTS_DIR)
         return Path(path)
     except Exception as e:
         raise RuntimeError(
             f'Failed to download the ACMAudio checkpoint from '
-            f'https://huggingface.co/{MAIN_CKPT_HF_REPO} (the repo may be private). '
-            f'Either set the HF_TOKEN environment variable, run `huggingface-cli login`, '
-            f'or pass a local checkpoint with --weights /path/to/{MAIN_CKPT_FILENAME}.'
+            f'https://huggingface.co/{MAIN_CKPT_HF_REPO}. Check your network connection, '
+            f'or download the file manually and pass it with '
+            f'--weights /path/to/{MAIN_CKPT_FILENAME}.'
         ) from e

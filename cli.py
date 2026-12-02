@@ -11,7 +11,7 @@ Examples:
     python cli.py --video clip.mp4
 
 The main checkpoint is downloaded from HuggingFace Hub on first run
-(HF_TOKEN required while the repo is private) unless --weights is given.
+unless --weights is given.
 """
 import argparse
 import logging

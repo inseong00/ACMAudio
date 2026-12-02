@@ -1,30 +1,50 @@
 # ACMAudio
 
-**ACMAudio** is an audio-conditioned video-to-audio (AC-V2A) generation model. Given a video, a
-reference audio, and/or a text prompt — each independently optional — it generates 44.1 kHz audio
-that is semantically and temporally aligned with the video while resembling the reference audio.
+**ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation**
+*AAAI 2027*
 
-ACMAudio conditions on the tri-modally aligned PE-AV encoders (video / audio / text) and injects
-the reference audio through an expanded token stream aggregated by a Q-Former-style Adaptive Token
-Resampler, mitigating Reference-Induced Desynchronization (RID).
+[![Paper](https://img.shields.io/badge/arXiv-TODO-b31b1b.svg)](#) <!-- TODO: arXiv link (camera-ready) -->
+[![Project Page](https://img.shields.io/badge/Project-Page-blue)](#) <!-- TODO: project page -->
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model-inseong00%2FACMAudio-yellow)](https://huggingface.co/inseong00/ACMAudio)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Weights License: CC BY-NC 4.0](https://img.shields.io/badge/Weights-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 
-This repository contains the **inference-only deployment build**: model weights plus the minimal
-code needed to generate audio. Training and evaluation code are not included.
+**ACMAudio** is an audio-conditioned video-to-audio (AC-V2A) generation model. Given a video and a
+*reference audio* (plus an optional text prompt — every condition is independently optional), it
+generates 44.1 kHz audio whose sound events stay synchronized with the video while resembling the
+character (e.g., timbre) of the reference — i.e., dubbing the video with a sound like the reference.
+
+Injecting a reference audio tends to pull existing V2A models off the visual timing, a failure mode
+we call **Reference-Induced Desynchronization (RID)**. ACMAudio conditions on the tri-modally
+aligned PE-AV encoders (video / audio / text) and injects the reference audio through an expanded
+token stream aggregated by a Q-Former-style **Adaptive Token Resampler**, mitigating RID.
+
+This repository contains the **inference code**. Training and evaluation code are not included.
 
 ## Requirements
 
-- Linux with an NVIDIA GPU (>= 24 GB VRAM recommended; peak usage is ~21 GB with the fp32
-  checkpoint + PE-AV-large + Synchformer + VAE + BigVGAN v2)
+- Linux with an NVIDIA GPU (>= 24 GB VRAM recommended; peak usage is ~21 GB)
 - Python >= 3.11
-- PyTorch >= 2.5.1 with CUDA (install first, matching your CUDA version)
-- FFmpeg shared libraries v4–v7 for `torio` video/audio streaming
-  (e.g. `conda install -c conda-forge 'ffmpeg<8'` or your system package manager)
+- PyTorch >= 2.5.1 with CUDA
+- FFmpeg shared libraries v4–v7 (used by `torio` for video/audio streaming)
 
 ## Installation
 
 ```bash
-git clone <this-repo> ACMAudio
+git clone https://github.com/inseong00/ACMAudio.git
 cd ACMAudio
+
+conda create -n acmaudio python=3.11 -y
+conda activate acmaudio
+
+# 1) PyTorch — pick the build matching your CUDA version (https://pytorch.org).
+#    torchaudio must be < 2.9 (torio, used for video I/O, was removed in 2.9). Tested with 2.7.0.
+pip install torch==2.7.0 torchaudio==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu126
+
+# 2) FFmpeg shared libraries (skip if your system already has FFmpeg 4–7)
+conda install -c conda-forge 'ffmpeg<8' -y
+
+# 3) ACMAudio
 pip install -e .
 ```
 
@@ -37,60 +57,95 @@ All weights are downloaded automatically on first run:
 
 | Weight | Source | Size | Destination |
 |---|---|---|---|
-| ACMAudio main checkpoint | HF Hub `inseong00/ACMAudio` | 4.7 GB | `weights/` |
-| VAE (`v1-44.pth`) | MMAudio release (GitHub) | 1.2 GB | `ext_weights/` |
-| Synchformer | MMAudio release (GitHub) | 0.95 GB | `ext_weights/` |
-| PE-AV (`facebook/pe-av-large`) | HF Hub (auto) | several GB | HF cache |
-| BigVGAN v2 44 kHz | HF Hub `nvidia/bigvgan_v2_44khz_128band_512x` (auto) | ~0.5 GB | HF cache |
-
-> **Note:** the `inseong00/ACMAudio` repo is currently **private**. Until it is public, either set
-> `HF_TOKEN`, run `huggingface-cli login`, or pass a local checkpoint with
-> `--weights /path/to/ACMAudio_Final_300k_peav_norm_ema_final.pth`.
+| ACMAudio checkpoint | 🤗 [`inseong00/ACMAudio`](https://huggingface.co/inseong00/ACMAudio) | 4.7 GB | `weights/` |
+| VAE (`v1-44.pth`) | [MMAudio](https://github.com/hkchengrex/MMAudio) release | 1.2 GB | `ext_weights/` |
+| Synchformer | [MMAudio](https://github.com/hkchengrex/MMAudio) release | 0.95 GB | `ext_weights/` |
+| PE-AV (`facebook/pe-av-large`) | 🤗 Hub | several GB | HF cache |
+| BigVGAN v2 44 kHz | 🤗 `nvidia/bigvgan_v2_44khz_128band_512x` | ~0.5 GB | HF cache |
 
 Weight directories can be relocated with the `ACMAUDIO_WEIGHTS_DIR` and
-`ACMAUDIO_EXT_WEIGHTS_DIR` environment variables.
+`ACMAUDIO_EXT_WEIGHTS_DIR` environment variables. To use a manually downloaded checkpoint, pass
+`--weights /path/to/ACMAudio_Final_300k_peav_norm_ema_final.pth`.
 
-## Usage (CLI)
+## Usage
 
 ```bash
-# text-to-audio
-python cli.py --prompt "a dog barking"
-
-# video-to-audio with a reference audio (timbre/style conditioning)
+# video + reference audio (the AC-V2A setting from the paper)
 python cli.py --video clip.mp4 --ref_audio ref.wav
 
-# video-only (duration is clamped to the actual video length)
+# video + reference audio + text prompt
+python cli.py --video clip.mp4 --ref_audio ref.wav --prompt "a dog barking"
+
+# video only (standard V2A)
 python cli.py --video clip.mp4
+
+# text only (T2A)
+python cli.py --prompt "a dog barking"
 ```
 
-Outputs are written to `./output/` as `.flac` (and, when a video is given, an `.mp4` with the
-generated audio muxed in).
-
-Main options:
+Outputs are written to `./output/` as `.flac` and, when a video is given, an `.mp4` with the
+generated audio muxed in. When a video is given, the generation length is
+`min(--duration, video length)`: longer videos are trimmed to the first `--duration` seconds
+(8 s by default). Durations above 8 s (e.g. `--duration 14`) are supported, but the model was
+trained on 8 s clips, so quality may degrade beyond that. The minimum length is 0.64 s
+(one Synchformer segment); shorter requests raise an error.
 
 | Flag | Default | Description |
 |---|---|---|
 | `--video` | – | input video (PE-AV video + Synchformer sync conditions) |
 | `--ref_audio` | – | reference audio (PE-AV audio condition) |
 | `--prompt` | – | text condition |
-| `--duration` | 8.0 | generation length in seconds (model trained at 8 s) |
+| `--duration` | 8.0 | generation length in seconds (trained on 8 s clips; longer works but is out of distribution) |
 | `--num_steps` | 25 | flow-matching ODE steps |
 | `--cfg_strength` | 4.5 | classifier-free guidance strength |
 | `--seed` | 42 | random seed |
 | `--weights` | auto | local checkpoint path (skips the HF download) |
 | `--output` | `./output` | output directory |
+| `--output_name` | auto | output file stem |
+
+### Python API
+
+```python
+from pathlib import Path
+from acmaudio.inference import load_models, generate, save_outputs
+
+net, feature_utils = load_models()          # load once, reuse for many clips
+audio, duration, seq_cfg, _ = generate(
+    net, feature_utils,
+    video_path=Path('clip.mp4'), ref_audio_path=Path('ref.wav'), prompt='')
+save_outputs(audio, seq_cfg, Path('output'), 'clip', video_path=Path('clip.mp4'), duration=duration)
+```
 
 ## Model summary
 
 - 1.1 B-parameter MMDiT/DiT stack trained with rectified flow matching
-- Generates up to 8 s of 44.1 kHz audio per clip
+- Generates 44.1 kHz audio; trained on 8 s clips (default length 8 s)
 - Conditions: video (PE-AV + Synchformer), reference audio (PE-AV audio), text (PE-AV text) —
   all optional; absent conditions use learned null tokens
+
+## License
+
+- **Code**: [MIT](LICENSE).
+- **Model weights** (`inseong00/ACMAudio`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) —
+  non-commercial use only. The model also relies on MMAudio's VAE and Synchformer weights, which are
+  released under CC BY-NC 4.0.
+- Vendored third-party code keeps its original license: BigVGAN v2 (MIT), Synchformer (MIT),
+  PE-AV (Apache-2.0). See the license files in each `acmaudio/ext/*` directory.
+
+## Citation
+
+```bibtex
+@inproceedings{acmaudio2027,
+  title     = {ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation},
+  author    = {TODO},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
 
 ## Acknowledgements
 
 - [MMAudio](https://github.com/hkchengrex/MMAudio) — base architecture, VAE and Synchformer weights
-- [Perception Models (PE-AV)](https://github.com/facebookresearch/perception_models) — tri-modal
-  encoders (vendored under `acmaudio/ext/pe_av/`, see `LICENSE.PE`)
+- [Perception Models (PE-AV)](https://github.com/facebookresearch/perception_models) — tri-modal encoders
 - [BigVGAN](https://github.com/NVIDIA/BigVGAN) — 44 kHz vocoder
 - [Synchformer](https://github.com/v-iashin/Synchformer) — audio-visual synchronization features
