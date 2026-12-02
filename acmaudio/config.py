@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 WEIGHTS_DIR = Path(os.environ.get('ACMAUDIO_WEIGHTS_DIR', REPO_ROOT / 'weights'))
 EXT_WEIGHTS_DIR = Path(os.environ.get('ACMAUDIO_EXT_WEIGHTS_DIR', REPO_ROOT / 'ext_weights'))
 
-# Main checkpoint on HuggingFace Hub (private until public release — needs a token).
+# Main checkpoint on HuggingFace Hub.
 MAIN_CKPT_HF_REPO = 'inseong00/ACMAudio'
 MAIN_CKPT_FILENAME = 'ACMAudio_Final_300k_peav_norm_ema_final.pth'
 

@@ -2,11 +2,12 @@
 name = "acmaudio"
 version = "1.0.0"
 description = "ACMAudio: audio-conditioned video-to-audio generation (inference)"
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "torch >= 2.5.1",
-    "torchaudio",
+    "torchaudio < 2.9",  # torio (video I/O) was removed in torchaudio 2.9
     "torchvision",
     "transformers >= 4.48",
     "huggingface_hub >= 0.26",
@@ -19,6 +20,7 @@ dependencies = [
     "tqdm >= 4.66",
     "requests",
     "torchdiffeq >= 0.2.5",
+    "omegaconf",
 ]
 
 [build-system]
