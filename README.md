@@ -84,18 +84,20 @@ python cli.py --prompt "a dog barking"
 ```
 
 Outputs are written to `./output/` as `.flac` and, when a video is given, an `.mp4` with the
-generated audio muxed in. When a video is given, the generation length is
-`min(--duration, video length)`: longer videos are trimmed to the first `--duration` seconds
-(8 s by default). Durations above 8 s (e.g. `--duration 14`) are supported, but the model was
-trained on 8 s clips, so quality may degrade beyond that. The minimum length is 0.64 s
-(one Synchformer segment); shorter requests raise an error.
+generated audio muxed in.
+
+**Duration.** **8 s is recommended** — it is the clip length the model was trained on and the
+default. Other lengths (down to a minimum of 0.64 s, e.g. `--duration 4` or `--duration 14`) also
+run, but quality and synchronization may vary away from 8 s. When a video is given, the
+generation length is `min(--duration, video length)`, so longer videos are trimmed to the first
+`--duration` seconds.
 
 | Flag | Default | Description |
 |---|---|---|
 | `--video` | – | input video (PE-AV video + Synchformer sync conditions) |
 | `--ref_audio` | – | reference audio (PE-AV audio condition) |
 | `--prompt` | – | text condition |
-| `--duration` | 8.0 | generation length in seconds (trained on 8 s clips; longer works but is out of distribution) |
+| `--duration` | 8.0 | generation length in seconds (8 s recommended; min 0.64 s) |
 | `--num_steps` | 25 | flow-matching ODE steps |
 | `--cfg_strength` | 4.5 | classifier-free guidance strength |
 | `--seed` | 42 | random seed |
@@ -119,7 +121,7 @@ save_outputs(audio, seq_cfg, Path('output'), 'clip', video_path=Path('clip.mp4')
 ## Model summary
 
 - 1.1 B-parameter MMDiT/DiT stack trained with rectified flow matching
-- Generates 44.1 kHz audio; trained on 8 s clips (default length 8 s)
+- Generates 44.1 kHz audio; trained on 8 s clips (8 s recommended)
 - Conditions: video (PE-AV + Synchformer), reference audio (PE-AV audio), text (PE-AV text) —
   all optional; absent conditions use learned null tokens
 

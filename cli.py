@@ -36,7 +36,8 @@ def main():
                         help='reference audio file (PE-AV audio condition)')
     parser.add_argument('--prompt', type=str, default='', help='text condition')
     parser.add_argument('--duration', type=float, default=8.0,
-                        help='generation length in seconds (clamped to video length)')
+                        help='generation length in seconds; 8 s recommended, min 0.64 s '
+                             '(clamped to video length)')
     parser.add_argument('--num_steps', type=int, default=None,
                         help='ODE steps (default: 25)')
     parser.add_argument('--cfg_strength', type=float, default=None,
