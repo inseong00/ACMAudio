@@ -97,21 +97,6 @@
     true
   );
 
-  // Figures whose image files are not added yet show a placeholder box.
-  document.querySelectorAll("figure.placeholder").forEach((f) => {
-    const img = new Image();
-    img.alt = f.querySelector("figcaption").textContent.slice(0, 120);
-    img.loading = "lazy";
-    img.onload = () => {
-      f.classList.remove("placeholder");
-      f.insertBefore(img, f.firstChild);
-    };
-    img.onerror = () => {
-      f.insertBefore(el("div", { class: "ph-box", text: "Figure coming soon" }), f.firstChild);
-    };
-    img.src = f.dataset.src;
-  });
-
   const copy = document.querySelector(".bib .copy");
   copy.addEventListener("click", () => {
     navigator.clipboard.writeText(document.querySelector(".bib code").textContent).then(() => {

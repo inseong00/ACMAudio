@@ -32,7 +32,8 @@
 <main>
 
 <section class="container">
-  <figure class="fig placeholder" data-src="static/images/intro_figure.png">
+  <figure class="fig narrow">
+    <img src="static/images/intro_figure.png" alt="Spectrograms of a lion-roaring video dubbed with a cat meow reference by AC-Foley, ControlFoley and ACMAudio" loading="lazy">
     <figcaption>Dubbing a lion-roaring video with a cat's meow as the reference. Green dashed lines mark the visual event onsets (from the GT audio); blue boxes mark the reference's harmonic timbre pattern. AC-Foley captures neither, and ControlFoley transfers the timbre but drifts off the visual onsets, which we term <b>Reference-Induced Desynchronization</b>. ACMAudio places meow-timbre events precisely on the onsets.</figcaption>
   </figure>
 </section>
@@ -58,7 +59,8 @@
       <p>A Q-Former-style resampler with learnable queries condenses variable-length inputs into a fixed set of tokens. It handles references of any length and improves adherence and synchronization together over linear resampling.</p>
     </div>
   </div>
-  <figure class="fig placeholder" data-src="static/images/main_figure.png">
+  <figure class="fig">
+    <img src="static/images/main_figure.png" alt="ACMAudio architecture and the Adaptive Token Resampler" loading="lazy">
     <figcaption>(A) Overall architecture: PE<sub>AV</sub>-encoded conditions enter the joint attention of MMDiT blocks, with the text and reference-audio streams resampled by the ATR. (B) The ATR condenses variable-length inputs into <i>M</i> learnable-query tokens.</figcaption>
   </figure>
 </section>
@@ -129,7 +131,8 @@
       <img src="static/images/desync_stability.png" alt="DeSync across reference conditions for each model" loading="lazy">
       <figcaption>Synchronization stability under reference injection. ACMAudio's DeSync varies by only 0.0367 across reference conditions, versus 0.1237&ndash;0.1573 for the baselines.</figcaption>
     </figure>
-    <figure class="fig placeholder" data-src="static/images/pareto_short.png">
+    <figure class="fig">
+    <img src="static/images/pareto_short.png" alt="L-CLAP versus DeSync for ablation variants" loading="lazy">
       <figcaption>Adherence&ndash;synchronization trade-off. Enlarging the reference token budget raises adherence and costs synchronization; PE<sub>AV</sub> conditioning and the ATR move the frontier outward.</figcaption>
     </figure>
   </div>
