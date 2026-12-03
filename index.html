@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation</title>
+  <meta name="description" content="ACMAudio: an audio-conditioned video-to-audio model that follows a reference audio while staying synchronized with the video. AAAI 2027.">
+  <meta property="og:title" content="ACMAudio (AAAI 2027)">
+  <meta property="og:description" content="Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <p class="venue">AAAI 2027</p>
+    <h1><span class="brand">ACMAudio</span>: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation</h1>
+    <p class="authors">
+      Insung Lee<sup>1</sup>, Minsu Kang<sup>2</sup>, Taeyoung Jeong<sup>1</sup>, HaeJun Yoo<sup>1</sup>,
+      Namhyun Cho<sup>1,2</sup>, Du-Seong Chang<sup>1&#8224;</sup>, Myoung-Wan Koo<sup>1&#8224;</sup>
+    </p>
+    <p class="affils"><sup>1</sup>Sogang University, Republic of Korea &nbsp; <sup>2</sup>NC AI Co., Ltd, Republic of Korea &nbsp; <sup>&#8224;</sup>Corresponding authors</p>
+    <div class="links">
+      <a class="btn disabled" href="#" title="Coming soon">Paper (arXiv, soon)</a>
+      <a class="btn" href="https://github.com/inseong00/ACMAudio">Code</a>
+      <a class="btn" href="https://huggingface.co/inseong00/ACMAudio">Model</a>
+      <a class="btn" href="#samples">Samples</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="container">
+  <figure class="fig placeholder" data-src="static/images/intro_figure.png">
+    <figcaption>Dubbing a lion-roaring video with a cat's meow as the reference. Green dashed lines mark the visual event onsets (from the GT audio); blue boxes mark the reference's harmonic timbre pattern. AC-Foley captures neither, and ControlFoley transfers the timbre but drifts off the visual onsets, which we term <b>Reference-Induced Desynchronization</b>. ACMAudio places meow-timbre events precisely on the onsets.</figcaption>
+  </figure>
+</section>
+
+<section class="container" id="abstract">
+  <h2>Abstract</h2>
+  <p>Video-to-audio (V2A) generation has recently been extended to accept a reference audio, aiming to synthesize sound that follows the video while resembling the given reference. However, existing audio-conditioned V2A (AC-V2A) models inject the reference through representations that are semantically impoverished or not natively aligned with the other conditioning modalities, and allocate it only a marginal share of the joint attention. We address both issues by building on PE<sub>AV</sub>, a foundation encoder family contrastively trained over video, audio, and text. We replace MMAudio's CLIP-based features with mutually aligned PE<sub>AV</sub> features and reallocate the attention budget wasted on padded text tokens to an expanded reference stream, aggregated by a Q-Former-style Adaptive Token Resampler. We further identify <b>Reference-Induced Desynchronization (RID)</b>, where injecting a reference degrades audio&ndash;visual synchronization, and show that it reflects an adherence&ndash;synchronization trade-off governed by the reference's token budget in the joint attention. Validated against this trade-off, our design choices trace a Pareto frontier. The resulting model, ACMAudio, adopts its adherence-maximal point, whose synchronization nevertheless matches or exceeds all reference-conditioned baselines and remains the most stable across reference conditions. ACMAudio attains the best results on most metrics on FoleyBench and VGGSound-test in reference-conditioned scenarios, and a human study confirms its practical effectiveness.</p>
+</section>
+
+<section class="container" id="method">
+  <h2>Method</h2>
+  <div class="cards3">
+    <div class="card">
+      <h3>Tri-modally aligned conditions</h3>
+      <p>Video, reference audio, and text are all encoded with PE<sub>AV</sub>, so every token entering the joint attention comes from encoders trained for mutual cross-modal alignment. Their [CLS] tokens form the global condition.</p>
+    </div>
+    <div class="card">
+      <h3>Reallocated token budget</h3>
+      <p>Captions average 11 valid tokens, so a fixed 77-token text stream is mostly padding. We condense text to 32 tokens and give the saved budget to a 32-token reference stream (vs. 0&ndash;1 in prior work), at the same total budget (144 vs. 141&ndash;142).</p>
+    </div>
+    <div class="card">
+      <h3>Adaptive Token Resampler</h3>
+      <p>A Q-Former-style resampler with learnable queries condenses variable-length inputs into a fixed set of tokens. It handles references of any length and improves adherence and synchronization together over linear resampling.</p>
+    </div>
+  </div>
+  <figure class="fig placeholder" data-src="static/images/main_figure.png">
+    <figcaption>(A) Overall architecture: PE<sub>AV</sub>-encoded conditions enter the joint attention of MMDiT blocks, with the text and reference-audio streams resampled by the ATR. (B) The ATR condenses variable-length inputs into <i>M</i> learnable-query tokens.</figcaption>
+  </figure>
+</section>
+
+<section class="container wide" id="samples">
+  <h2>Samples from the Human Study</h2>
+  <p>These are the 32 video&ndash;reference pairs used in our human study. Each video is dubbed by three models given the <b>same video and reference audio</b>, <b>without a text prompt</b>, so any resemblance to the reference comes from the reference audio alone.</p>
+  <ul class="notes">
+    <li><b>Intraclass</b>: the reference comes from a different recording of the same class (e.g., one dog's bark dubbed onto another dog).</li>
+    <li><b>Interclass</b>: the reference comes from a related but distinct class (e.g., a cat's meow dubbed onto a lion).</li>
+    <li>The original video audio is shown only for comparison; it is <b>not</b> a model input. Headphones are recommended for judging synchronization.</li>
+  </ul>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-setting="interclass">Interclass (16)</button>
+    <button class="tab" data-setting="intraclass">Intraclass (16)</button>
+  </div>
+  <div class="filters">
+    <button class="chip active" data-domain="all">All</button>
+    <button class="chip" data-domain="Animal">Animal</button>
+    <button class="chip" data-domain="Music">Music</button>
+  </div>
+
+  <div id="sample-list"></div>
+</section>
+
+<section class="container" id="results">
+  <h2>Results</h2>
+
+  <h3>Human study</h3>
+  <p>21 participants rated every sample above on a 5-point MOS scale for audio quality (Qual), temporal synchronization (Sync), and reference similarity (Sim). All differences are significant under the Friedman test (<i>p</i>&nbsp;&lt;&nbsp;0.05; most <i>p</i>&nbsp;&lt;&nbsp;0.001).</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Setting</th><th>Model</th><th>Qual</th><th>Sync</th><th>Sim</th><th>Overall</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="3">Intraclass</td><td>AC-Foley</td><td>3.40</td><td>3.33</td><td><b>3.32</b></td><td>3.35</td></tr>
+      <tr><td>ControlFoley</td><td>3.32</td><td>3.28</td><td>3.14</td><td>3.25</td></tr>
+      <tr class="ours"><td>ACMAudio</td><td><b>3.53</b></td><td><b>3.71</b></td><td>3.25</td><td><b>3.50</b></td></tr>
+      <tr class="sep"><td rowspan="3">Interclass</td><td>AC-Foley</td><td>3.09</td><td>3.19</td><td>2.85</td><td>3.04</td></tr>
+      <tr><td>ControlFoley</td><td>3.20</td><td>3.03</td><td>3.45</td><td>3.23</td></tr>
+      <tr class="ours"><td>ACMAudio</td><td><b>3.50</b></td><td><b>3.52</b></td><td><b>3.61</b></td><td><b>3.54</b></td></tr>
+      <tr class="sep"><td rowspan="3">Total</td><td>AC-Foley</td><td>3.25</td><td>3.26</td><td>3.09</td><td>3.20</td></tr>
+      <tr><td>ControlFoley</td><td>3.26</td><td>3.15</td><td>3.30</td><td>3.24</td></tr>
+      <tr class="ours"><td>ACMAudio</td><td><b>3.52</b></td><td><b>3.62</b></td><td><b>3.43</b></td><td><b>3.52</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>FoleyBench, searched reference</h3>
+  <p>Reference retrieved by CLAP similarity. ACMAudio leads on most metrics and adheres to the reference most closely by L-CLAP, while keeping the best synchronization (DeSync).</p>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Model</th><th>FD<sub>PaSST</sub>&darr;</th><th>KL<sub>PaSST</sub>&darr;</th><th>IS<sub>PaSST</sub>&uarr;</th><th>DeSync&darr;</th><th>IB&uarr;</th><th>L-CLAP&uarr;</th><th>MS-CLAP&uarr;</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>AC-Foley</td><td>86.69</td><td>1.55</td><td>5.54</td><td>0.6152</td><td>22.93</td><td>65.59</td><td>68.01</td></tr>
+      <tr><td>ControlFoley</td><td>85.97</td><td>1.32</td><td>6.84</td><td>0.5133</td><td>23.87</td><td>71.39</td><td><b>73.30</b></td></tr>
+      <tr class="ours"><td>ACMAudio</td><td><b>62.21</b></td><td><b>1.05</b></td><td><b>8.26</b></td><td><b>0.5095</b></td><td><b>29.64</b></td><td><b>73.90</b></td><td>70.97</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="fig-row">
+    <figure class="fig">
+      <img src="static/images/desync_stability.png" alt="DeSync across reference conditions for each model" loading="lazy">
+      <figcaption>Synchronization stability under reference injection. ACMAudio's DeSync varies by only 0.0367 across reference conditions, versus 0.1237&ndash;0.1573 for the baselines.</figcaption>
+    </figure>
+    <figure class="fig placeholder" data-src="static/images/pareto_short.png">
+      <figcaption>Adherence&ndash;synchronization trade-off. Enlarging the reference token budget raises adherence and costs synchronization; PE<sub>AV</sub> conditioning and the ATR move the frontier outward.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="container" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" type="button">Copy</button>
+<pre><code>@inproceedings{lee2027acmaudio,
+  title     = {{ACMAudio}: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation},
+  author    = {Lee, Insung and Kang, Minsu and Jeong, Taeyoung and Yoo, HaeJun and Cho, Namhyun and Chang, Du-Seong and Koo, Myoung-Wan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Sample videos are from the VGGSound test set (CC BY 4.0); the underlying YouTube videos remain subject to their original terms. Baseline outputs were produced with the official code and released checkpoints of AC-Foley and ControlFoley.</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+[
+ {
+  "id": "8CrTpWNBiTo_000120_9ppa4lXXspA_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "dog barking",
+  "ref_label": "dog barking",
+  "gt": "media/gt/8CrTpWNBiTo_000120.mp4",
+  "poster": "media/poster/8CrTpWNBiTo_000120.jpg",
+  "ref": "media/ref/9ppa4lXXspA_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/8CrTpWNBiTo_000120_9ppa4lXXspA_000030.mp4",
+   "acfoley": "media/acfoley/8CrTpWNBiTo_000120_9ppa4lXXspA_000030.mp4",
+   "controlfoley": "media/controlfoley/8CrTpWNBiTo_000120_9ppa4lXXspA_000030.mp4"
+  }
+ },
+ {
+  "id": "9ppa4lXXspA_000030_8CrTpWNBiTo_000120",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "dog barking",
+  "ref_label": "dog barking",
+  "gt": "media/gt/9ppa4lXXspA_000030.mp4",
+  "poster": "media/poster/9ppa4lXXspA_000030.jpg",
+  "ref": "media/ref/8CrTpWNBiTo_000120.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/9ppa4lXXspA_000030_8CrTpWNBiTo_000120.mp4",
+   "acfoley": "media/acfoley/9ppa4lXXspA_000030_8CrTpWNBiTo_000120.mp4",
+   "controlfoley": "media/controlfoley/9ppa4lXXspA_000030_8CrTpWNBiTo_000120.mp4"
+  }
+ },
+ {
+  "id": "-gSfPQqi6nI_000030_Hjyl1n_1muU_000006",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "cat meowing",
+  "ref_label": "cat meowing",
+  "gt": "media/gt/-gSfPQqi6nI_000030.mp4",
+  "poster": "media/poster/-gSfPQqi6nI_000030.jpg",
+  "ref": "media/ref/Hjyl1n_1muU_000006.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/-gSfPQqi6nI_000030_Hjyl1n_1muU_000006.mp4",
+   "acfoley": "media/acfoley/-gSfPQqi6nI_000030_Hjyl1n_1muU_000006.mp4",
+   "controlfoley": "media/controlfoley/-gSfPQqi6nI_000030_Hjyl1n_1muU_000006.mp4"
+  }
+ },
+ {
+  "id": "Hjyl1n_1muU_000006_-gSfPQqi6nI_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "cat meowing",
+  "ref_label": "cat meowing",
+  "gt": "media/gt/Hjyl1n_1muU_000006.mp4",
+  "poster": "media/poster/Hjyl1n_1muU_000006.jpg",
+  "ref": "media/ref/-gSfPQqi6nI_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/Hjyl1n_1muU_000006_-gSfPQqi6nI_000030.mp4",
+   "acfoley": "media/acfoley/Hjyl1n_1muU_000006_-gSfPQqi6nI_000030.mp4",
+   "controlfoley": "media/controlfoley/Hjyl1n_1muU_000006_-gSfPQqi6nI_000030.mp4"
+  }
+ },
+ {
+  "id": "1ETrMAVZdY8_000030_67GZuUxV27w_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "bird chirping, tweeting",
+  "ref_label": "bird chirping, tweeting",
+  "gt": "media/gt/1ETrMAVZdY8_000030.mp4",
+  "poster": "media/poster/1ETrMAVZdY8_000030.jpg",
+  "ref": "media/ref/67GZuUxV27w_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/1ETrMAVZdY8_000030_67GZuUxV27w_000030.mp4",
+   "acfoley": "media/acfoley/1ETrMAVZdY8_000030_67GZuUxV27w_000030.mp4",
+   "controlfoley": "media/controlfoley/1ETrMAVZdY8_000030_67GZuUxV27w_000030.mp4"
+  }
+ },
+ {
+  "id": "67GZuUxV27w_000030_1ETrMAVZdY8_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "bird chirping, tweeting",
+  "ref_label": "bird chirping, tweeting",
+  "gt": "media/gt/67GZuUxV27w_000030.mp4",
+  "poster": "media/poster/67GZuUxV27w_000030.jpg",
+  "ref": "media/ref/1ETrMAVZdY8_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/67GZuUxV27w_000030_1ETrMAVZdY8_000030.mp4",
+   "acfoley": "media/acfoley/67GZuUxV27w_000030_1ETrMAVZdY8_000030.mp4",
+   "controlfoley": "media/controlfoley/67GZuUxV27w_000030_1ETrMAVZdY8_000030.mp4"
+  }
+ },
+ {
+  "id": "g5FVJveyyVM_000030_F-p8xsDSjnw_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "lion roaring",
+  "ref_label": "lion roaring",
+  "gt": "media/gt/g5FVJveyyVM_000030.mp4",
+  "poster": "media/poster/g5FVJveyyVM_000030.jpg",
+  "ref": "media/ref/F-p8xsDSjnw_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/g5FVJveyyVM_000030_F-p8xsDSjnw_000030.mp4",
+   "acfoley": "media/acfoley/g5FVJveyyVM_000030_F-p8xsDSjnw_000030.mp4",
+   "controlfoley": "media/controlfoley/g5FVJveyyVM_000030_F-p8xsDSjnw_000030.mp4"
+  }
+ },
+ {
+  "id": "F-p8xsDSjnw_000030_g5FVJveyyVM_000030",
+  "setting": "intraclass",
+  "domain": "Animal",
+  "video_label": "lion roaring",
+  "ref_label": "lion roaring",
+  "gt": "media/gt/F-p8xsDSjnw_000030.mp4",
+  "poster": "media/poster/F-p8xsDSjnw_000030.jpg",
+  "ref": "media/ref/g5FVJveyyVM_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/F-p8xsDSjnw_000030_g5FVJveyyVM_000030.mp4",
+   "acfoley": "media/acfoley/F-p8xsDSjnw_000030_g5FVJveyyVM_000030.mp4",
+   "controlfoley": "media/controlfoley/F-p8xsDSjnw_000030_g5FVJveyyVM_000030.mp4"
+  }
+ },
+ {
+  "id": "476vNb6thyM_000030_ATnl-fq5nAk_000030",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing acoustic guitar",
+  "ref_label": "playing acoustic guitar",
+  "gt": "media/gt/476vNb6thyM_000030.mp4",
+  "poster": "media/poster/476vNb6thyM_000030.jpg",
+  "ref": "media/ref/ATnl-fq5nAk_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/476vNb6thyM_000030_ATnl-fq5nAk_000030.mp4",
+   "acfoley": "media/acfoley/476vNb6thyM_000030_ATnl-fq5nAk_000030.mp4",
+   "controlfoley": "media/controlfoley/476vNb6thyM_000030_ATnl-fq5nAk_000030.mp4"
+  }
+ },
+ {
+  "id": "ATnl-fq5nAk_000030_476vNb6thyM_000030",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing acoustic guitar",
+  "ref_label": "playing acoustic guitar",
+  "gt": "media/gt/ATnl-fq5nAk_000030.mp4",
+  "poster": "media/poster/ATnl-fq5nAk_000030.jpg",
+  "ref": "media/ref/476vNb6thyM_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/ATnl-fq5nAk_000030_476vNb6thyM_000030.mp4",
+   "acfoley": "media/acfoley/ATnl-fq5nAk_000030_476vNb6thyM_000030.mp4",
+   "controlfoley": "media/controlfoley/ATnl-fq5nAk_000030_476vNb6thyM_000030.mp4"
+  }
+ },
+ {
+  "id": "-GW1J75oAKU_000304_0apGJGFHQO4_000067",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing violin, fiddle",
+  "ref_label": "playing violin, fiddle",
+  "gt": "media/gt/-GW1J75oAKU_000304.mp4",
+  "poster": "media/poster/-GW1J75oAKU_000304.jpg",
+  "ref": "media/ref/0apGJGFHQO4_000067.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/-GW1J75oAKU_000304_0apGJGFHQO4_000067.mp4",
+   "acfoley": "media/acfoley/-GW1J75oAKU_000304_0apGJGFHQO4_000067.mp4",
+   "controlfoley": "media/controlfoley/-GW1J75oAKU_000304_0apGJGFHQO4_000067.mp4"
+  }
+ },
+ {
+  "id": "0apGJGFHQO4_000067_-GW1J75oAKU_000304",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing violin, fiddle",
+  "ref_label": "playing violin, fiddle",
+  "gt": "media/gt/0apGJGFHQO4_000067.mp4",
+  "poster": "media/poster/0apGJGFHQO4_000067.jpg",
+  "ref": "media/ref/-GW1J75oAKU_000304.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/0apGJGFHQO4_000067_-GW1J75oAKU_000304.mp4",
+   "acfoley": "media/acfoley/0apGJGFHQO4_000067_-GW1J75oAKU_000304.mp4",
+   "controlfoley": "media/controlfoley/0apGJGFHQO4_000067_-GW1J75oAKU_000304.mp4"
+  }
+ },
+ {
+  "id": "3F9Qszr4j1Q_000030_ER2x_QMrxeU_000860",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing flute",
+  "ref_label": "playing flute",
+  "gt": "media/gt/3F9Qszr4j1Q_000030.mp4",
+  "poster": "media/poster/3F9Qszr4j1Q_000030.jpg",
+  "ref": "media/ref/ER2x_QMrxeU_000860.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/3F9Qszr4j1Q_000030_ER2x_QMrxeU_000860.mp4",
+   "acfoley": "media/acfoley/3F9Qszr4j1Q_000030_ER2x_QMrxeU_000860.mp4",
+   "controlfoley": "media/controlfoley/3F9Qszr4j1Q_000030_ER2x_QMrxeU_000860.mp4"
+  }
+ },
+ {
+  "id": "ER2x_QMrxeU_000860_3F9Qszr4j1Q_000030",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing flute",
+  "ref_label": "playing flute",
+  "gt": "media/gt/ER2x_QMrxeU_000860.mp4",
+  "poster": "media/poster/ER2x_QMrxeU_000860.jpg",
+  "ref": "media/ref/3F9Qszr4j1Q_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/ER2x_QMrxeU_000860_3F9Qszr4j1Q_000030.mp4",
+   "acfoley": "media/acfoley/ER2x_QMrxeU_000860_3F9Qszr4j1Q_000030.mp4",
+   "controlfoley": "media/controlfoley/ER2x_QMrxeU_000860_3F9Qszr4j1Q_000030.mp4"
+  }
+ },
+ {
+  "id": "10aBef0Ghkc_000040___uEjp7_UDw_000100",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing piano",
+  "ref_label": "playing piano",
+  "gt": "media/gt/10aBef0Ghkc_000040.mp4",
+  "poster": "media/poster/10aBef0Ghkc_000040.jpg",
+  "ref": "media/ref/__uEjp7_UDw_000100.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/10aBef0Ghkc_000040___uEjp7_UDw_000100.mp4",
+   "acfoley": "media/acfoley/10aBef0Ghkc_000040___uEjp7_UDw_000100.mp4",
+   "controlfoley": "media/controlfoley/10aBef0Ghkc_000040___uEjp7_UDw_000100.mp4"
+  }
+ },
+ {
+  "id": "__uEjp7_UDw_000100_10aBef0Ghkc_000040",
+  "setting": "intraclass",
+  "domain": "Music",
+  "video_label": "playing piano",
+  "ref_label": "playing piano",
+  "gt": "media/gt/__uEjp7_UDw_000100.mp4",
+  "poster": "media/poster/__uEjp7_UDw_000100.jpg",
+  "ref": "media/ref/10aBef0Ghkc_000040.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/__uEjp7_UDw_000100_10aBef0Ghkc_000040.mp4",
+   "acfoley": "media/acfoley/__uEjp7_UDw_000100_10aBef0Ghkc_000040.mp4",
+   "controlfoley": "media/controlfoley/__uEjp7_UDw_000100_10aBef0Ghkc_000040.mp4"
+  }
+ },
+ {
+  "id": "F-p8xsDSjnw_000030_-gSfPQqi6nI_000030",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "lion roaring",
+  "ref_label": "cat meowing",
+  "gt": "media/gt/F-p8xsDSjnw_000030.mp4",
+  "poster": "media/poster/F-p8xsDSjnw_000030.jpg",
+  "ref": "media/ref/-gSfPQqi6nI_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/F-p8xsDSjnw_000030_-gSfPQqi6nI_000030.mp4",
+   "acfoley": "media/acfoley/F-p8xsDSjnw_000030_-gSfPQqi6nI_000030.mp4",
+   "controlfoley": "media/controlfoley/F-p8xsDSjnw_000030_-gSfPQqi6nI_000030.mp4"
+  }
+ },
+ {
+  "id": "-gSfPQqi6nI_000030_F-p8xsDSjnw_000030",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "cat meowing",
+  "ref_label": "lion roaring",
+  "gt": "media/gt/-gSfPQqi6nI_000030.mp4",
+  "poster": "media/poster/-gSfPQqi6nI_000030.jpg",
+  "ref": "media/ref/F-p8xsDSjnw_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/-gSfPQqi6nI_000030_F-p8xsDSjnw_000030.mp4",
+   "acfoley": "media/acfoley/-gSfPQqi6nI_000030_F-p8xsDSjnw_000030.mp4",
+   "controlfoley": "media/controlfoley/-gSfPQqi6nI_000030_F-p8xsDSjnw_000030.mp4"
+  }
+ },
+ {
+  "id": "Hjyl1n_1muU_000006_SJVuopldMyU_000030",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "cat meowing",
+  "ref_label": "bird chirping, tweeting",
+  "gt": "media/gt/Hjyl1n_1muU_000006.mp4",
+  "poster": "media/poster/Hjyl1n_1muU_000006.jpg",
+  "ref": "media/ref/SJVuopldMyU_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/Hjyl1n_1muU_000006_SJVuopldMyU_000030.mp4",
+   "acfoley": "media/acfoley/Hjyl1n_1muU_000006_SJVuopldMyU_000030.mp4",
+   "controlfoley": "media/controlfoley/Hjyl1n_1muU_000006_SJVuopldMyU_000030.mp4"
+  }
+ },
+ {
+  "id": "SJVuopldMyU_000030_Hjyl1n_1muU_000006",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "bird chirping, tweeting",
+  "ref_label": "cat meowing",
+  "gt": "media/gt/SJVuopldMyU_000030.mp4",
+  "poster": "media/poster/SJVuopldMyU_000030.jpg",
+  "ref": "media/ref/Hjyl1n_1muU_000006.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/SJVuopldMyU_000030_Hjyl1n_1muU_000006.mp4",
+   "acfoley": "media/acfoley/SJVuopldMyU_000030_Hjyl1n_1muU_000006.mp4",
+   "controlfoley": "media/controlfoley/SJVuopldMyU_000030_Hjyl1n_1muU_000006.mp4"
+  }
+ },
+ {
+  "id": "apiwldD6mRo_000020_g5FVJveyyVM_000030",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "cow lowing",
+  "ref_label": "lion roaring",
+  "gt": "media/gt/apiwldD6mRo_000020.mp4",
+  "poster": "media/poster/apiwldD6mRo_000020.jpg",
+  "ref": "media/ref/g5FVJveyyVM_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/apiwldD6mRo_000020_g5FVJveyyVM_000030.mp4",
+   "acfoley": "media/acfoley/apiwldD6mRo_000020_g5FVJveyyVM_000030.mp4",
+   "controlfoley": "media/controlfoley/apiwldD6mRo_000020_g5FVJveyyVM_000030.mp4"
+  }
+ },
+ {
+  "id": "g5FVJveyyVM_000030_apiwldD6mRo_000020",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "lion roaring",
+  "ref_label": "cow lowing",
+  "gt": "media/gt/g5FVJveyyVM_000030.mp4",
+  "poster": "media/poster/g5FVJveyyVM_000030.jpg",
+  "ref": "media/ref/apiwldD6mRo_000020.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/g5FVJveyyVM_000030_apiwldD6mRo_000020.mp4",
+   "acfoley": "media/acfoley/g5FVJveyyVM_000030_apiwldD6mRo_000020.mp4",
+   "controlfoley": "media/controlfoley/g5FVJveyyVM_000030_apiwldD6mRo_000020.mp4"
+  }
+ },
+ {
+  "id": "SJVuopldMyU_000030_HiM0cqYAV7Q_000020",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "bird chirping, tweeting",
+  "ref_label": "lion roaring",
+  "gt": "media/gt/SJVuopldMyU_000030.mp4",
+  "poster": "media/poster/SJVuopldMyU_000030.jpg",
+  "ref": "media/ref/HiM0cqYAV7Q_000020.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/SJVuopldMyU_000030_HiM0cqYAV7Q_000020.mp4",
+   "acfoley": "media/acfoley/SJVuopldMyU_000030_HiM0cqYAV7Q_000020.mp4",
+   "controlfoley": "media/controlfoley/SJVuopldMyU_000030_HiM0cqYAV7Q_000020.mp4"
+  }
+ },
+ {
+  "id": "HiM0cqYAV7Q_000020_SJVuopldMyU_000030",
+  "setting": "interclass",
+  "domain": "Animal",
+  "video_label": "lion roaring",
+  "ref_label": "bird chirping, tweeting",
+  "gt": "media/gt/HiM0cqYAV7Q_000020.mp4",
+  "poster": "media/poster/HiM0cqYAV7Q_000020.jpg",
+  "ref": "media/ref/SJVuopldMyU_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/HiM0cqYAV7Q_000020_SJVuopldMyU_000030.mp4",
+   "acfoley": "media/acfoley/HiM0cqYAV7Q_000020_SJVuopldMyU_000030.mp4",
+   "controlfoley": "media/controlfoley/HiM0cqYAV7Q_000020_SJVuopldMyU_000030.mp4"
+  }
+ },
+ {
+  "id": "476vNb6thyM_000030_-GW1J75oAKU_000304",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing acoustic guitar",
+  "ref_label": "playing violin, fiddle",
+  "gt": "media/gt/476vNb6thyM_000030.mp4",
+  "poster": "media/poster/476vNb6thyM_000030.jpg",
+  "ref": "media/ref/-GW1J75oAKU_000304.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/476vNb6thyM_000030_-GW1J75oAKU_000304.mp4",
+   "acfoley": "media/acfoley/476vNb6thyM_000030_-GW1J75oAKU_000304.mp4",
+   "controlfoley": "media/controlfoley/476vNb6thyM_000030_-GW1J75oAKU_000304.mp4"
+  }
+ },
+ {
+  "id": "-GW1J75oAKU_000304_476vNb6thyM_000030",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing violin, fiddle",
+  "ref_label": "playing acoustic guitar",
+  "gt": "media/gt/-GW1J75oAKU_000304.mp4",
+  "poster": "media/poster/-GW1J75oAKU_000304.jpg",
+  "ref": "media/ref/476vNb6thyM_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/-GW1J75oAKU_000304_476vNb6thyM_000030.mp4",
+   "acfoley": "media/acfoley/-GW1J75oAKU_000304_476vNb6thyM_000030.mp4",
+   "controlfoley": "media/controlfoley/-GW1J75oAKU_000304_476vNb6thyM_000030.mp4"
+  }
+ },
+ {
+  "id": "F1X7egd8Us0_000030_6zlMP_kQ_-w_000030",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing acoustic guitar",
+  "ref_label": "playing harp",
+  "gt": "media/gt/F1X7egd8Us0_000030.mp4",
+  "poster": "media/poster/F1X7egd8Us0_000030.jpg",
+  "ref": "media/ref/6zlMP_kQ_-w_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/F1X7egd8Us0_000030_6zlMP_kQ_-w_000030.mp4",
+   "acfoley": "media/acfoley/F1X7egd8Us0_000030_6zlMP_kQ_-w_000030.mp4",
+   "controlfoley": "media/controlfoley/F1X7egd8Us0_000030_6zlMP_kQ_-w_000030.mp4"
+  }
+ },
+ {
+  "id": "6zlMP_kQ_-w_000030_F1X7egd8Us0_000030",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing harp",
+  "ref_label": "playing acoustic guitar",
+  "gt": "media/gt/6zlMP_kQ_-w_000030.mp4",
+  "poster": "media/poster/6zlMP_kQ_-w_000030.jpg",
+  "ref": "media/ref/F1X7egd8Us0_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/6zlMP_kQ_-w_000030_F1X7egd8Us0_000030.mp4",
+   "acfoley": "media/acfoley/6zlMP_kQ_-w_000030_F1X7egd8Us0_000030.mp4",
+   "controlfoley": "media/controlfoley/6zlMP_kQ_-w_000030_F1X7egd8Us0_000030.mp4"
+  }
+ },
+ {
+  "id": "ALdjQ9kbwd8_000030___uEjp7_UDw_000100",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing accordion",
+  "ref_label": "playing piano",
+  "gt": "media/gt/ALdjQ9kbwd8_000030.mp4",
+  "poster": "media/poster/ALdjQ9kbwd8_000030.jpg",
+  "ref": "media/ref/__uEjp7_UDw_000100.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/ALdjQ9kbwd8_000030___uEjp7_UDw_000100.mp4",
+   "acfoley": "media/acfoley/ALdjQ9kbwd8_000030___uEjp7_UDw_000100.mp4",
+   "controlfoley": "media/controlfoley/ALdjQ9kbwd8_000030___uEjp7_UDw_000100.mp4"
+  }
+ },
+ {
+  "id": "__uEjp7_UDw_000100_ALdjQ9kbwd8_000030",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing piano",
+  "ref_label": "playing accordion",
+  "gt": "media/gt/__uEjp7_UDw_000100.mp4",
+  "poster": "media/poster/__uEjp7_UDw_000100.jpg",
+  "ref": "media/ref/ALdjQ9kbwd8_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/__uEjp7_UDw_000100_ALdjQ9kbwd8_000030.mp4",
+   "acfoley": "media/acfoley/__uEjp7_UDw_000100_ALdjQ9kbwd8_000030.mp4",
+   "controlfoley": "media/controlfoley/__uEjp7_UDw_000100_ALdjQ9kbwd8_000030.mp4"
+  }
+ },
+ {
+  "id": "3F9Qszr4j1Q_000030_0olhNr566Z0_000018",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing flute",
+  "ref_label": "playing trumpet",
+  "gt": "media/gt/3F9Qszr4j1Q_000030.mp4",
+  "poster": "media/poster/3F9Qszr4j1Q_000030.jpg",
+  "ref": "media/ref/0olhNr566Z0_000018.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/3F9Qszr4j1Q_000030_0olhNr566Z0_000018.mp4",
+   "acfoley": "media/acfoley/3F9Qszr4j1Q_000030_0olhNr566Z0_000018.mp4",
+   "controlfoley": "media/controlfoley/3F9Qszr4j1Q_000030_0olhNr566Z0_000018.mp4"
+  }
+ },
+ {
+  "id": "0olhNr566Z0_000018_3F9Qszr4j1Q_000030",
+  "setting": "interclass",
+  "domain": "Music",
+  "video_label": "playing trumpet",
+  "ref_label": "playing flute",
+  "gt": "media/gt/0olhNr566Z0_000018.mp4",
+  "poster": "media/poster/0olhNr566Z0_000018.jpg",
+  "ref": "media/ref/3F9Qszr4j1Q_000030.mp3",
+  "outputs": {
+   "acmaudio": "media/acmaudio/0olhNr566Z0_000018_3F9Qszr4j1Q_000030.mp4",
+   "acfoley": "media/acfoley/0olhNr566Z0_000018_3F9Qszr4j1Q_000030.mp4",
+   "controlfoley": "media/controlfoley/0olhNr566Z0_000018_3F9Qszr4j1Q_000030.mp4"
+  }
+ }
+]
