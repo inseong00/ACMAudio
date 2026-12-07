@@ -4,7 +4,7 @@
 *AAAI 2027*
 
 [![Paper](https://img.shields.io/badge/arXiv-TODO-b31b1b.svg)](#) <!-- TODO: arXiv link (camera-ready) -->
-[![Project Page](https://img.shields.io/badge/Project-Page-blue)](#) <!-- TODO: project page -->
+[![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://inseong00.github.io/ACMAudio/)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model-inseong00%2FACMAudio-yellow)](https://huggingface.co/inseong00/ACMAudio)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
 [![Weights License: CC BY-NC 4.0](https://img.shields.io/badge/Weights-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
