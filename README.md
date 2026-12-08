@@ -140,7 +140,7 @@ save_outputs(audio, seq_cfg, Path('output'), 'clip', video_path=Path('clip.mp4')
 @article{lee2026acmaudio,
   title         = {ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation},
   author        = {Insung Lee and Minsu Kang and Taeyoung Jeong and HaeJun Yoo and Namhyun Cho and Du-Seong Chang and Myoung-Wan Koo},
-  journal={arXiv preprint arXiv:2612.10648},
+  journal       = {arXiv preprint arXiv:2612.10648},
   year          = {2026},
 }
 ```
