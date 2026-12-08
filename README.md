@@ -3,7 +3,7 @@
 **ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation**
 *AAAI 2027*
 
-[![Paper](https://img.shields.io/badge/arXiv-TODO-b31b1b.svg)](#) <!-- TODO: arXiv link (camera-ready) -->
+[![Paper](https://img.shields.io/badge/arXiv-2612.10648-b31b1b.svg)](https://arxiv.org/abs/2612.10648)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://inseong00.github.io/ACMAudio/)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Model-inseong00%2FACMAudio-yellow)](https://huggingface.co/inseong00/ACMAudio)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
@@ -137,11 +137,14 @@ save_outputs(audio, seq_cfg, Path('output'), 'clip', video_path=Path('clip.mp4')
 ## Citation
 
 ```bibtex
-@inproceedings{acmaudio2027,
-  title     = {ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation},
-  author    = {TODO},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
+@misc{lee2026acmaudionavigatingreferenceinduceddesynchronization,
+  title         = {ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation},
+  author        = {Insung Lee and Minsu Kang and Taeyoung Jeong and HaeJun Yoo and Namhyun Cho and Du-Seong Chang and Myoung-Wan Koo},
+  year          = {2026},
+  eprint        = {2612.10648},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  url           = {https://arxiv.org/abs/2612.10648}
 }
 ```
 
